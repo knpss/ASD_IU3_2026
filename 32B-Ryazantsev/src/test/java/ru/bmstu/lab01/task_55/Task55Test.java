@@ -59,4 +59,14 @@ class Task55Test {
         var in = new ByteArrayInputStream("2 0\n".getBytes(StandardCharsets.UTF_8));
         assertThrows(IllegalArgumentException.class, () -> Task55.run(in, System.out));
     }
+
+    @Test
+    void shouldRejectNullFirstRow() {
+        assertThrows(IllegalArgumentException.class, () -> Task55.solve(new int[][] {null}));
+    }
+
+    @Test
+    void shouldRejectRowWithDifferentLength() {
+        assertThrows(IllegalArgumentException.class, () -> Task55.solve(new int[][] {{1, 2}, {3}}));
+    }
 }

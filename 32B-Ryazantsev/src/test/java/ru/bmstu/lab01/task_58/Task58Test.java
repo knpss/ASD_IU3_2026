@@ -1,7 +1,9 @@
 package ru.bmstu.lab01.task_58;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -60,5 +62,26 @@ class Task58Test {
     @Test
     void shouldPrintOneCell() {
         checkIO("1 1\n", "1\n");
+    }
+
+    @Test
+    void shouldFillLargerMatrixWithEachNumberExactlyOnce() {
+        int rows = 7;
+        int columns = 9;
+        int[][] matrix = Task58.solve(rows, columns);
+        boolean[] seen = new boolean[rows * columns + 1];
+
+        assertEquals(rows, matrix.length);
+        for (int[] row : matrix) {
+            assertEquals(columns, row.length);
+            for (int value : row) {
+                assertTrue(value >= 1 && value <= rows * columns, "out of range: " + value);
+                assertFalse(seen[value], "duplicate: " + value);
+                seen[value] = true;
+            }
+        }
+        for (int value = 1; value <= rows * columns; value++) {
+            assertTrue(seen[value], "missing: " + value);
+        }
     }
 }

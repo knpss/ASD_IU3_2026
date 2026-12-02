@@ -64,4 +64,12 @@ class Task59Test {
         assertEquals(BigInteger.valueOf(-1),
                 Task59.solve(new int[][] {{0, 1, 0}, {1, 0, 0}, {0, 0, 1}}));
     }
+
+    @Test
+    void shouldRejectWrongWidthWhenHeightIsThree() {
+        var input = new ByteArrayInputStream("3 2\n1 2\n3 4\n5 6\n".getBytes(StandardCharsets.UTF_8));
+        try (var output = new PrintStream(new ByteArrayOutputStream())) {
+            assertThrows(IllegalArgumentException.class, () -> Task59.run(input, output));
+        }
+    }
 }

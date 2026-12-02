@@ -59,4 +59,9 @@ class Task54Test {
         var in = new ByteArrayInputStream("2 0\n".getBytes(StandardCharsets.UTF_8));
         assertThrows(IllegalArgumentException.class, () -> Task54.run(in, System.out));
     }
+
+    @Test
+    void shouldRejectNullFirstRow() {
+        assertThrows(IllegalArgumentException.class, () -> Task54.solve(new int[][] {null}));
+    }
 }
